@@ -1,14 +1,18 @@
 //If you would like to, you can create a variable to store the API_URL here.
 
-const API_URL = "https://fsa-puppy-bowl.herokuapp.com/api/2803-PUPPIES/players";
+const API_URL =
+  "https://fsa-puppy-bowl.herokuapp.com/api/2510-et-web-ft-PUPPIES/players";
+
+const allPlayers = document.querySelector("#allPlayers");
+const form = document.querySelector("#playerForm");
 
 //This is optional. if you do not want to, skip this and move on.
 
 /////////////////////////////
 /*This looks like a good place to declare any state or global variables you might need*/
 
-let puppies = [];
-let selectedPuppy = null;
+let players = [];
+let singlePlayer;
 
 ////////////////////////////
 
@@ -17,20 +21,21 @@ let selectedPuppy = null;
  * This function should not be doing any rendering
  * @returns {Object[]} the array of player objects
  */
-const fetchAllPuppies = async () => {
+
+const fetchAllPlayers = async () => {
   try {
     const response = await fetch(
-      "https://fsa-puppy-bowl.herokuapp.com/api/2803-PUPPIES/players"
+      "https://fsa-puppy-bowl.herokuapp.com/api/2510-et-web-ft/players"
     );
     const data = await response.json();
-
-    puppies = data.data.puppies;
-    return puppies;
+    console.log(data.data);
+    players = data.data.players;
+    render();
   } catch (error) {
     console.error(error);
   }
-}; //TODO
-
+};
+fetchAllPlayers(); //TODO
 /**
  * Fetches a single player from the API.
  * This function should not be doing any rendering
@@ -96,9 +101,23 @@ const removePlayer = async (playerId) => {
  *
  */
 const render = () => {
-  // TODO
+  const html = players.map((player) => {
+    return `
+      <div>
+        <h2 class="pName" data-id="${player.id}">${player.name}</h2>
+      </div>
+    `; // TODO
+  });
+
+  allPlayers.innerHTML = html.join("");
 };
 
+allPlayers.addEventListener("click", (event) => {
+  if (event.target.classList.contains("pName")) {
+    const id = event.target.getAttribute("data-id") * 1;
+    console.log(id);
+  }
+});
 /**
  * Initializes the app by calling render
  * HOWEVER....

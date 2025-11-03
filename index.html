@@ -7,6 +7,28 @@
     <script src="index.js" defer></script>
   </head>
   <body>
-    <div id="app"></div>
+    <div id="allPlayers"></div>
+    <form id="playerForm">
+      <h4>Invite your puppy</h4>
+      <div>
+        <label>
+          Name:
+          <input type="text" name="pName" required />
+        </label>
+      </div>
+      <div>
+        <label>
+          Breed:
+          <input type="text" name="pBreed" required />
+        </label>
+      </div>
+      <div>
+        <label>
+          Image Url:
+          <input type="url" name="imgURL" required />
+        </label>
+      </div>
+      <button>Submit</button>
+    </form>
   </body>
 </html>
