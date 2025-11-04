@@ -1,10 +1,11 @@
 //If you would like to, you can create a variable to store the API_URL here.
 
 const API_URL =
-  "https://fsa-puppy-bowl.herokuapp.com/api/2510-et-web-ft-PUPPIES/players";
+  "https://fsa-puppy-bowl.herokuapp.com/api/2510-et-web-ft/players";
 
 const allPlayers = document.querySelector("#allPlayers");
-const form = document.querySelector("#playerForm");
+const singlePlayerDiv = document.querySelector("#singlePlayer");
+const addPlayerForm = document.querySelector("#addPlayerForm");
 
 //This is optional. if you do not want to, skip this and move on.
 
@@ -110,12 +111,61 @@ const render = () => {
   });
 
   allPlayers.innerHTML = html.join("");
+
+  if (!singlePlayer) {
+    singlePlayerDiv.innerHTML = "Click a player to view their info!";
+  } else {
+    singlePlayerDiv.innerHTML = `
+      <div>
+        <h2> ${singlePlayer.name}</h2>
+        <h3>${singlePlayer.breed}</h3>
+        <p>${singlePlayer.status}</p>
+      </div>
+    `;
+  }
 };
 
-allPlayers.addEventListener("click", (event) => {
+allPlayers.addEventListener("click", async (event) => {
   if (event.target.classList.contains("pName")) {
     const id = event.target.getAttribute("data-id") * 1;
     console.log(id);
+    try {
+      const response = await fetch(
+        `https://fsa-puppy-bowl.herokuapp.com/api/2510-et-web-ft/players/${id}`
+      );
+      const data = await response.json();
+      console.log(data.data);
+      singlePlayer = data.data.player;
+      render();
+    } catch (error) {
+      console.error(error);
+    }
+  }
+});
+
+addPlayerForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const formData = new FormData(addPlayerForm);
+  const newPlayer = {
+    name: formData.get("pName"),
+    breed: formData.get("pBreed"),
+    status: formData.get("pStatus"),
+  };
+  try {
+    const response = await fetch(
+      "https://fsa-puppy-bowl.herokuapp.com/api/2510-et-web-ft/players",
+      {
+        method: "POST",
+        headers: { "Content-type": "application/json" },
+        body: JSON.stringify(newPlayer),
+      }
+    );
+    const data = await response.json();
+    console.log(data);
+    players.push(data.data.player);
+    render();
+  } catch (error) {
+    console.error(error);
   }
 });
 /**
