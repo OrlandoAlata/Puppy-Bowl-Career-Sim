@@ -1,6 +1,7 @@
 body {
   background-color: rgb(18, 22, 31);
 }
+
 #container {
   display: flex;
   gap: 20px;
