@@ -44,10 +44,10 @@ const render = () => {
       <div>
         <img src = "${singlePlayer.imageUrl}"/>
         <h2> Name: ${singlePlayer.name}</h2>
-        <h3> ID: ${singlePlayer.id}</h3>
-        <h3> Breed: ${singlePlayer.breed}</h3>
-        <h3> Team: ${getTeamName(singlePlayer.teamId)}</h3>
-        <h3> Status: ${singlePlayer.status}</h3>
+        <h2> ID: ${singlePlayer.id}</h2>
+        <h2> Breed: ${singlePlayer.breed}</h2>
+        <h2> Team: ${getTeamName(singlePlayer.teamId)}</h2>
+        <h2> Status: ${singlePlayer.status}</h2>
         <button class="playerDelete" data-id="${
           singlePlayer.id
         }">Remove Player</button>
